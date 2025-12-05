@@ -1,0 +1,41 @@
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+class BasePage:
+    """
+    所有页面的基类，封装 Selenium 的原生方法
+    """
+    def __init__(self, driver):
+        self.driver = driver
+        # 显式等待的超时时间，默认10秒
+        self.wait = WebDriverWait(self.driver, 10)
+
+    def find_element(self, locator):
+        """
+        核心方法：查找元素（带显式等待）
+        :param locator: 元组类型，如 (By.ID, "user-name")
+        """
+        try:
+            # 等待元素出现，而不是死等
+            return self.wait.until(EC.presence_of_element_located(locator))
+        except Exception as e:
+            print(f"❌ 元素未找到: {locator}")
+            raise e
+
+    def click(self, locator):
+        """封装点击操作"""
+        element = self.find_element(locator)
+        element.click()
+
+    def send_keys(self, locator, text):
+        """封装输入操作"""
+        element = self.find_element(locator)
+        element.clear() # 输入前先清空，防止追加
+        element.send_keys(text)
+
+    def get_text(self, locator):
+        """获取元素文本，用于断言"""
+        return self.find_element(locator).text
+pytest-xdist   # 用于并发
+pymysql        # 用于连数据库

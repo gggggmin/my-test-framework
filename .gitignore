@@ -1,0 +1,18 @@
+# 忽略虚拟环境
+.venv/
+venv/
+
+# 忽略 Python 编译文件
+__pycache__/
+*.pyc
+
+# 忽略 Pytest 缓存
+.pytest_cache/
+
+# 忽略生成的报告数据
+report/
+*.log
+
+# 忽略本地配置
+.idea/
+.vscode/
